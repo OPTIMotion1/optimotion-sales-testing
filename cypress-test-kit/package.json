@@ -1,0 +1,17 @@
+{
+  "name": "optimotion-sales-app-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:headed": "cypress run --headed",
+    "test:report": "cypress run && echo 'HTML report at cypress/reports/html/index.html'"
+  },
+  "devDependencies": {
+    "cypress": "^13.x",
+    "cypress-mochawesome-reporter": "^3.8.4",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^4.4.1"
+  }
+}
