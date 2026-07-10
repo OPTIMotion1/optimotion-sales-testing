@@ -1,73 +1,133 @@
-# 🚀 OPTIMotion Sales Automation Testing
+# Optimotion Sales Application - Cypress Automation Testing
 
-A comprehensive End-to-End (E2E) automation testing framework built with **Cypress** for the **OPTIMotion Sales** application. This project automates critical user workflows to ensure application quality, stability, and regression coverage.
+## Project Overview
 
----
+This project contains automated end-to-end test cases for the **Optimotion Sales Application** using **Cypress**. The automation suite validates the core business workflows including login, customer search, booking, payment, KYC verification, asset assignment, swap operations, return process, and reporting.
 
-## 📌 Project Overview
-
-This repository contains automated test cases for validating the core functionality of the OPTIMotion Sales application. The test suite is designed to improve software quality by verifying user journeys and identifying UI or functional regressions during development.
+The objective of this project is to ensure the application's functionality, reliability, and API responses through automated testing.
 
 ---
 
-## ✨ Features
+## Tech Stack
 
-- 🔐 Login Authentication Testing
-- 👤 User Registration / Signup Testing
-- 📋 Dashboard Validation
-- 📝 KYC Verification Flow Testing
-- ✅ Form Validation & Error Handling
-- 🌐 UI Navigation Testing
-- 🔄 Regression Testing
-- 📱 Responsive UI Validation
-- ⚡ Reusable Cypress Commands
-- 📊 Custom Test Scenarios
+- Cypress 15.x
+- JavaScript
+- Node.js
+- Git & GitHub
+- VS Code
 
 ---
 
-## 🛠️ Tech Stack
-
-| Technology | Version |
-|------------|----------|
-| Cypress | Latest |
-| JavaScript | ES6+ |
-| Node.js | v18+ |
-| npm | Latest |
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```
-.
-├── cypress/
-│   ├── e2e/
+Optimotion-Cypress
+│
+├── cypress
+│   ├── e2e
 │   │   ├── login.cy.js
-│   │   ├── signup.cy.js
 │   │   ├── dashboard.cy.js
-│   │   ├── kyc-flow.cy.js
-│   │   └── customTest.cy.js
+│   │   ├── users.cy.js
+│   │   ├── booking.cy.js
+│   │   ├── payment.cy.js
+│   │   ├── kyc.cy.js
+│   │   ├── swap.cy.js
+│   │   ├── return.cy.js
+│   │   ├── reports.cy.js
+│   │   └── settings.cy.js
 │   │
-│   ├── fixtures/
-│   ├── support/
-│   └── screenshots/
+│   ├── fixtures
+│   │   └── example.json
+│   │
+│   └── support
+│       ├── commands.js
+│       └── e2e.js
 │
 ├── cypress.config.js
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
 ---
 
-## ⚙️ Installation
+## Features Tested
+
+### Authentication
+- Login
+- Session Validation
+- Authentication APIs
+
+### Dashboard
+- Dashboard Loading
+- Analytics Validation
+- Vehicle Analytics
+
+### User Module
+- Customer Search
+- User Search API
+- Navigation
+
+### Booking Module
+- Customer Selection
+- Hub Selection
+- Package Selection
+- Model & Plan Selection
+- Booking Flow
+
+### Payment Module
+- Rental Payment
+- Security Deposit Payment
+- Payment Order Creation
+
+### KYC Module
+- KYC Verification
+- Document Validation
+- KYC APIs
+
+### Asset Management
+- Asset Assignment
+- Vehicle Deployment
+
+### Swap Module
+- Asset Swap
+- Battery Swap
+- Swap Payment
+
+### Return Module
+- Return Process
+- Additional Charges
+- Return Payment
+
+### Reports
+- Active Bookings
+- Booking Details
+- Booking Reports
+
+---
+
+## Testing Types Performed
+
+- Functional Testing
+- UI Testing
+- Smoke Testing
+- Regression Testing
+- API Testing
+- End-to-End Testing
+- Navigation Testing
+- Authentication Testing
+
+---
+
+## Installation
 
 Clone the repository
 
 ```bash
-git clone git@github.com:OPTIMotion1/optimotion-sales-testing.git
+git clone https://github.com/OPTIMotion1/optimotion-sales-testing.git
 ```
 
-Navigate to the project
+Move into the project
 
 ```bash
 cd optimotion-sales-testing
@@ -81,7 +141,7 @@ npm install
 
 ---
 
-## ▶️ Running Tests
+## Running Cypress
 
 Open Cypress Test Runner
 
@@ -98,99 +158,83 @@ npx cypress run
 Run a specific test
 
 ```bash
-npx cypress run --spec "cypress/e2e/login.cy.js"
+npx cypress run --spec cypress/e2e/login.cy.js
 ```
 
 ---
 
-## 🧪 Test Coverage
+## Test Modules
 
-The automation suite includes tests for:
-
-- User Login
-- User Signup
-- Dashboard Navigation
-- KYC Verification
-- Form Validation
-- Error Messages
-- Button Visibility
-- API Response Validation
-- UI Components
-- Custom User Scenarios
-
----
-
-## 📈 Test Objectives
-
-- Verify critical business workflows
-- Reduce manual testing effort
-- Detect regressions early
-- Improve application reliability
-- Ensure consistent user experience
+| Module | Status |
+|---------|--------|
+| Login | ✅ |
+| Dashboard | ✅ |
+| Users | ✅ |
+| Booking | ✅ |
+| Payment | ✅ |
+| KYC | ✅ |
+| Asset Assignment | ✅ |
+| Swap | ✅ |
+| Return | ✅ |
+| Reports | ✅ |
 
 ---
 
-## 📋 Prerequisites
+## API Validation
 
-- Node.js installed
-- npm installed
-- Git installed
-- Cypress installed
+The automation validates important APIs including:
 
----
-
-## 🤝 Contributing
-
-1. Create a new branch
-
-```bash
-git checkout -b feature/new-feature
-```
-
-2. Commit your changes
-
-```bash
-git commit -m "Add new test cases"
-```
-
-3. Push the branch
-
-```bash
-git push origin feature/new-feature
-```
-
-4. Create a Pull Request
+- Customer Login
+- Customer Search
+- Analytics
+- Vehicle Analytics
+- Booking APIs
+- Rental Payment
+- Security Deposit Payment
+- KYC
+- Asset Assignment
+- Swap
+- Battery Swap
+- Return Order
 
 ---
 
-## 📄 License
+## Challenges Faced
 
-This project is intended for internal testing and quality assurance purposes.
+- Dynamic UI elements required stable selectors.
+- Initial authentication requests returned expected `401` responses before login.
+- Payment gateway (Razorpay) redirects cannot be fully automated through UI.
+- Dynamic URLs required flexible assertions.
+- Some API calls depend on valid customer data and authenticated sessions.
 
 ---
 
-## 👨‍💻 Author
+## Future Improvements
+
+- Add Data-Driven Testing using fixtures.
+- Generate HTML reports using Mochawesome.
+- Integrate with GitHub Actions for CI/CD.
+- Capture screenshots on failures.
+- Implement cross-browser execution.
+- Add performance and accessibility testing.
+- Increase test coverage with negative scenarios and edge cases.
+
+---
+
+## Author
 
 **Shivam Parashar**
 
-QA Automation Engineer
+QA Automation Intern
 
-GitHub: https://github.com/OPTIMotion1
+Automation Tool: Cypress
+
+Language: JavaScript
+
+Version Control: Git & GitHub
 
 ---
 
-## ⭐ Acknowledgements
+## License
 
-Special thanks to the OPTIMotion development and QA teams for their continuous support in building a reliable and scalable automation testing framework.
-
-
-
-
-📁 cypress/
-📁 screenshots/
-📁 videos/
-📁 fixtures/
-📁 support/
-📄 README.md
-📄 LICENSE
-📄 .gitignore
+This project is intended for educational and automation testing purposes.
